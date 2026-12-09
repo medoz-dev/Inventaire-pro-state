@@ -1,0 +1,147 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* PALETTE HAUTE PRÉCISION : BLANC NET, BLEU NUIT #0A192F, OR/AMBRE */
+    --background: 210 20% 98%;
+    --foreground: 216 65% 11%;
+    --card: 0 0% 100%;
+    --card-foreground: 216 65% 11%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 216 65% 11%;
+    --primary: 216 65% 11%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 210 30% 96%;
+    --secondary-foreground: 216 65% 11%;
+    --muted: 210 25% 95%;
+    --muted-foreground: 215 16% 44%;
+    --accent: 38 92% 50%;
+    --accent-foreground: 216 65% 11%;
+    --destructive: 0 72% 48%;
+    --destructive-foreground: 0 0% 100%;
+    --border: 214 32% 91%;
+    --input: 214 32% 88%;
+    --ring: 216 65% 11%;
+    --radius: 0.5rem;
+  }
+
+  /* THÈME NAVY */
+  .theme-navy {
+    --primary: 215 45% 18%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 38 92% 50%;
+    --ring: 215 45% 18%;
+  }
+
+  /* THÈME ÉMERAUDE */
+  .theme-emerald {
+    --primary: 162 63% 15%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 38 92% 50%;
+    --ring: 162 63% 15%;
+  }
+
+  /* THÈME BORDEAUX */
+  .theme-heritage {
+    --primary: 345 75% 18%;
+    --primary-foreground: 0 0% 100%;
+    --accent: 38 92% 50%;
+    --ring: 345 75% 18%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground font-body antialiased selection:bg-amber-500/20 selection:text-slate-900;
+  }
+  h1, h2, h3, h4 {
+    @apply font-headline tracking-tight;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.scrollbar-visible {
+  overflow-y: auto !important;
+}
+
+.scrollbar-visible::-webkit-scrollbar {
+  width: 12px !important;
+  display: block !important;
+}
+
+.scrollbar-visible::-webkit-scrollbar-track {
+  background: #ffffff !important;
+  border-left: 1px solid #e5e7eb !important;
+}
+
+.scrollbar-visible::-webkit-scrollbar-thumb {
+  background-color: #000000 !important;
+  border-radius: 6px !important;
+  border: 2px solid #ffffff !important;
+}
+
+.scrollbar-visible {
+  scrollbar-width: auto;
+  scrollbar-color: #000000 #ffffff;
+}
+
+@media print {
+  body {
+    background-color: white !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    color: black !important;
+  }
+  
+  header.no-print, .no-print, button, .tabs-list, .chat-assistant, .no-print * {
+    display: none !important;
+  }
+  
+  main {
+    padding: 0 !important;
+    margin: 0 !important;
+    width: 100% !important;
+  }
+  
+  .printable-area {
+    display: block !important;
+    visibility: visible !important;
+    position: relative !important;
+    width: 100% !important;
+    padding-top: 2.5cm !important;
+  }
+  
+  table {
+    display: table !important;
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+  
+  tr, td, th {
+    visibility: visible !important;
+    border: 1px solid black !important;
+  }
+}
+
+.animate-fade-in-up {
+  animation: fade-in-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes fade-in-up {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 30px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}

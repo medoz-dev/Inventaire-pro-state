@@ -1,0 +1,39 @@
+{
+  "featureCarousel": [
+    {
+      "src": "https://picsum.photos/seed/feat1/600/400",
+      "width": 600,
+      "height": 400,
+      "alt": "Tableau de bord d'analyse de données",
+      "hint": "data analytics"
+    },
+    {
+      "src": "https://picsum.photos/seed/feat2/600/400",
+      "width": 600,
+      "height": 400,
+      "alt": "Gestion d'inventaire sur tablette",
+      "hint": "inventory management"
+    },
+    {
+      "src": "https://picsum.photos/seed/feat3/600/400",
+      "width": 600,
+      "height": 400,
+      "alt": "Interface de l'application sur mobile",
+      "hint": "mobile responsive"
+    },
+    {
+      "src": "https://picsum.photos/seed/feat4/600/400",
+      "width": 600,
+      "height": 400,
+      "alt": "Graphiques de performance",
+      "hint": "performance charts"
+    },
+    {
+      "src": "https://picsum.photos/seed/feat5/600/400",
+      "width": 600,
+      "height": 400,
+      "alt": "Sécurité et connexion",
+      "hint": "secure login"
+    }
+  ]
+}

@@ -1,0 +1,5 @@
+{
+  "name": "Inventaire Pro",
+  "description": "Système de gestion d'inventaire, d'analyse des performances et de bilan financier pour la restauration et les débits de boissons.",
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

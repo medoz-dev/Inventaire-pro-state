@@ -1,0 +1,139 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "Profil Établissement",
+      "description": "Informations du compte client, dossier d'approbation propriétaire et réglages de sécurité.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "email": { "type": "string", "format": "email" },
+        "name": { "type": "string", "description": "Raison sociale de l'établissement" },
+        "fullName": { "type": "string", "description": "Nom complet du responsable / client" },
+        "phone": { "type": "string", "description": "Téléphone professionnel" },
+        "city": { "type": "string", "description": "Ville ou localité" },
+        "sector": { "type": "string", "description": "Secteur d'activité" },
+        "notes": { "type": "string", "description": "Précisions complémentaires" },
+        "approvalStatus": { "type": "string", "enum": ["pending", "approved", "rejected"] },
+        "requestedAt": { "type": "string", "format": "date-time" },
+        "approvedAt": { "type": "string", "format": "date-time" },
+        "approvedBy": { "type": "string" },
+        "rejectedAt": { "type": "string", "format": "date-time" },
+        "rejectionReason": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "finAbonnement": { "type": "string", "format": "date-time" },
+        "preferences": { 
+          "type": "object",
+          "properties": {
+            "font": { "type": "string" },
+            "theme": { "type": "string" }
+          }
+        },
+        "security": {
+          "type": "object",
+          "properties": {
+            "failedAttempts": { "type": "number" },
+            "isLocked": { "type": "boolean" },
+            "lockReason": { "type": "string" },
+            "lockedAt": { "type": "string", "format": "date-time" },
+            "lastConnection": {
+              "type": "object",
+              "properties": {
+                "timestamp": { "type": "string", "format": "date-time" },
+                "device": { "type": "string" },
+                "browser": { "type": "string" },
+                "ip": { "type": "string" }
+              }
+            }
+          }
+        }
+      },
+      "required": ["uid", "email", "name"]
+    },
+    "Boisson": {
+      "title": "Boisson du Catalogue",
+      "description": "Fiche produit avec prix et conditionnement.",
+      "type": "object",
+      "properties": {
+        "nom": { "type": "string" },
+        "prix": { "type": "number" },
+        "trous": { "type": "array", "items": { "type": "number" } },
+        "type": { "type": "string", "enum": ["casier", "sachet", "carton", "unite"] },
+        "special": { "type": "boolean" }
+      },
+      "required": ["nom", "prix", "type", "trous"]
+    },
+    "Manager": {
+      "title": "Profil Manager",
+      "description": "Profil utilisateur avec code PIN et permissions spécifiques.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "nom": { "type": "string" },
+        "pinCode": { "type": "string" },
+        "isOwner": { "type": "boolean" },
+        "isCashier": { "type": "boolean" },
+        "permissions": { "type": "object" },
+        "isBlocked": { "type": "boolean" },
+        "failedPinAttempts": { "type": "number" },
+        "blockedUntil": { "type": "string", "format": "date-time" },
+        "accessExpiresAt": { "type": "string", "format": "date-time" },
+        "securityQuestion": { "type": "string" },
+        "securityAnswer": { "type": "string" }
+      },
+      "required": ["id", "nom"]
+    },
+    "HistoryEntry": {
+      "title": "Rapport d'Inventaire",
+      "description": "Archive certifiée d'un bilan financier journalier.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string", "format": "date" },
+        "managerName": { "type": "string" },
+        "finalResult": { "type": "number" },
+        "theoreticalSales": { "type": "number" },
+        "movements": { "type": "array" },
+        "isDeleted": { "type": "boolean" }
+      },
+      "required": ["id", "date", "managerName", "finalResult"]
+    },
+    "SecurityLog": {
+      "title": "Log de Sécurité",
+      "description": "Trace d'audit pour la surveillance des actions sensibles.",
+      "type": "object",
+      "properties": {
+        "timestamp": { "type": "string", "format": "date-time" },
+        "type": { "type": "string" },
+        "managerName": { "type": "string" },
+        "message": { "type": "string" },
+        "severity": { "type": "string", "enum": ["low", "medium", "high"] }
+      },
+      "required": ["timestamp", "type", "message"]
+    }
+  },
+  "auth": {
+    "providers": ["password"]
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": "#/backend/entities/UserProfile",
+      "description": "Document maître de l'établissement"
+    },
+    "/users/{userId}/boissons/{boissonId}": {
+      "schema": "#/backend/entities/Boisson",
+      "description": "Catalogue de boissons spécifique"
+    },
+    "/users/{userId}/managers/{managerId}": {
+      "schema": "#/backend/entities/Manager",
+      "description": "Définition des accès de l'équipe"
+    },
+    "/users/{userId}/history/{inventoryId}": {
+      "schema": "#/backend/entities/HistoryEntry",
+      "description": "Archives des rapports certifiés"
+    },
+    "/users/{userId}/security_logs/{logId}": {
+      "schema": "#/backend/entities/SecurityLog",
+      "description": "Journal d'audit inaltérable"
+    }
+  }
+}

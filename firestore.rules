@@ -1,0 +1,66 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isAuthenticated() {
+      return request.auth != null;
+    }
+
+    function isPlatformOwner() {
+      return isAuthenticated() &&
+        request.auth.token.email in ['melchiorganglo642@gmail.com', 'melchiorganglo@gmail.com'];
+    }
+
+    function isOwnerOf(userId) {
+      return isAuthenticated() && request.auth.uid == userId;
+    }
+
+    // RÈGLE PRIORITAIRE : Accès à son propre document UID ou supervision par le propriétaire de la plateforme
+    match /users/{userId} {
+      allow get: if isOwnerOf(userId) || isPlatformOwner();
+      allow list: if isPlatformOwner();
+
+      allow create: if isOwnerOf(userId) && (
+        isPlatformOwner() ||
+        request.resource.data.approvalStatus == 'pending' ||
+        !('approvalStatus' in request.resource.data)
+      );
+
+      allow update: if isPlatformOwner() || (
+        isOwnerOf(userId) && (
+          !request.resource.data.diff(resource.data).affectedKeys().hasAny([
+            'approvalStatus',
+            'approvedAt',
+            'approvedBy',
+            'rejectedAt',
+            'rejectionReason',
+            'finAbonnement'
+          ]) ||
+          (
+            resource.data.approvalStatus == 'rejected' &&
+            request.resource.data.approvalStatus == 'pending'
+          )
+        )
+      );
+
+      allow delete: if isPlatformOwner();
+
+      match /{allPaths=**} {
+        allow read, write: if isOwnerOf(userId) || isPlatformOwner();
+      }
+    }
+
+    // VÉRIFICATION PUBLIQUE (VERIF-ID)
+    // Permet la consultation d'un rapport précis via son ID sans authentification
+    match /{path=**}/history/{docId} {
+      allow get: if true;
+      allow list: if false;
+    }
+
+    // LOGS DE SÉCURITÉ
+    match /{path=**}/security_logs/{logId} {
+      allow read, write: if isAuthenticated();
+    }
+  }
+}
